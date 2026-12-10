@@ -1,11 +1,13 @@
 using System;
 using NUnit.Framework;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.TestTools.Constraints;
 using Is = UnityEngine.TestTools.Constraints.Is;
 
 namespace GroveGames.Tween.Unity.Editor.Tests
 {
+    [NoAutoStaticsCleanup]
     public sealed class TweenerAllocationTests
     {
         private const int TweenCount = 1000;

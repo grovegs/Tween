@@ -3,7 +3,7 @@
   "version": "0.4.1",
   "displayName": "GroveGames.Tween",
   "description": "Zero-allocation tweens and sequences for .NET and Unity",
-  "unity": "2021.3",
+  "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Tween",
   "changelogUrl": "https://github.com/grovegs/Tween/releases",
   "licensesUrl": "https://github.com/grovegs/Tween/blob/main/LICENSE",
