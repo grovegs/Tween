@@ -1,6 +1,6 @@
 {
   "name": "com.grovegames.tween",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "displayName": "GroveGames.Tween",
   "description": "Zero-allocation tweens and sequences for .NET and Unity",
   "unity": "6000.7",
