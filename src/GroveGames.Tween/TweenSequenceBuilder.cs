@@ -10,17 +10,27 @@ public readonly struct TweenSequenceBuilder
     private readonly Tweener _tweener;
     private readonly int _slot;
     private readonly int _version;
-    private readonly TimeMode _timeMode;
 
-    internal TweenSequenceBuilder(Tweener tweener, int slot, int version, TimeMode timeMode)
+    internal TweenSequenceBuilder(Tweener tweener, int slot, int version)
     {
         _tweener = tweener;
         _slot = slot;
         _version = version;
-        _timeMode = timeMode;
     }
 
     public TweenSequenceHandle Handle => new(_tweener, _slot, _version);
+
+    public TweenSequenceBuilder WithScaledTime()
+    {
+        _tweener.SetSequenceTimeMode(_slot, _version, TimeMode.Scaled);
+        return this;
+    }
+
+    public TweenSequenceBuilder WithUnscaledTime()
+    {
+        _tweener.SetSequenceTimeMode(_slot, _version, TimeMode.Unscaled);
+        return this;
+    }
 
     public TweenSequenceBuilder Append<T, TState>(in TweenBuilder<T> tween, TState state, Action<T, TState> setter) where TState : class
     {
@@ -46,7 +56,7 @@ public readonly struct TweenSequenceBuilder
 
         var cursor = _tweener.GetSequenceCursor(_slot, _version);
         var end = cursor + interval;
-        _tweener.AddCallback(end, _timeMode, s_intervalEnd, null, _slot, _version);
+        _tweener.AddCallback(end, _tweener.GetSequenceTimeMode(_slot), s_intervalEnd, null, _slot, _version);
         _tweener.PlaceInSequence(_slot, _version, cursor, end, false);
         return this;
     }
@@ -59,7 +69,7 @@ public readonly struct TweenSequenceBuilder
         }
 
         var cursor = _tweener.GetSequenceCursor(_slot, _version);
-        _tweener.AddCallback(cursor, _timeMode, callback, null, _slot, _version);
+        _tweener.AddCallback(cursor, _tweener.GetSequenceTimeMode(_slot), callback, null, _slot, _version);
         _tweener.PlaceInSequence(_slot, _version, cursor, cursor, true);
         return this;
     }
@@ -71,7 +81,7 @@ public readonly struct TweenSequenceBuilder
             return this;
         }
 
-        var child = tween.InSequence(start, _timeMode);
+        var child = tween.InSequence(start, _tweener.GetSequenceTimeMode(_slot));
         _tweener.Add(in child, state, setter, _slot, _version);
         _tweener.PlaceInSequence(_slot, _version, start, child.Timing.TotalDuration, true);
         return this;

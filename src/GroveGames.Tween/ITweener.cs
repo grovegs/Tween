@@ -19,5 +19,5 @@ public interface ITweener
 
     public TweenBuilder<T> CreateShake<T, TAdapter>(T from, IReadOnlyList<T> points, float duration) where TAdapter : struct, ITweenAdapter<T>;
 
-    public TweenSequenceBuilder CreateSequence(TimeMode timeMode = TimeMode.Scaled, ScheduleToken? token = null);
+    public TweenSequenceBuilder CreateSequence(ScheduleToken? token = null);
 }

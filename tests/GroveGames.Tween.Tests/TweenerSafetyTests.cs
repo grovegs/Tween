@@ -203,6 +203,6 @@ public sealed class TweenerSafetyTests
 
     private static void Step(Tweener tweener, float deltaTime)
     {
-        tweener.Update(deltaTime, deltaTime, deltaTime);
+        tweener.Update(deltaTime, deltaTime);
     }
 }

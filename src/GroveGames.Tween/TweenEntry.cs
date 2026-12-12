@@ -10,7 +10,7 @@ internal struct TweenEntry<T>
     private readonly T _from;
     private readonly T _to;
     private readonly TweenTiming _timing;
-    private readonly TimeMode _timeMode;
+    private TimeMode _timeMode;
     private readonly object _state;
     private readonly Action<T, object> _setter;
     private readonly Action? _completed;
@@ -74,5 +74,10 @@ internal struct TweenEntry<T>
     public void Fail()
     {
         _isFailed = true;
+    }
+
+    public void SetTimeMode(TimeMode timeMode)
+    {
+        _timeMode = timeMode;
     }
 }

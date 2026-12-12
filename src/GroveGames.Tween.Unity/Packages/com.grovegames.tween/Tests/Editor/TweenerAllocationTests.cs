@@ -50,9 +50,9 @@ namespace GroveGames.Tween.Unity.Editor.Tests
         private static void BindStaticLambda(Tweener tweener, TweenTarget target)
         {
             var handle = tweener.Create(0f, 1f, 1f).Bind(target, static (value, state) => state.SetValue(value));
-            tweener.Update(0.016f, 0.016f, 0.016f);
+            tweener.Update(0.016f, 0.016f);
             handle.Cancel();
-            tweener.Update(0f, 0f, 0f);
+            tweener.Update(0f, 0f);
         }
 
         private static void Run(Tweener tweener, TweenTarget target, TweenHandle[] handles)
@@ -66,7 +66,7 @@ namespace GroveGames.Tween.Unity.Editor.Tests
 
             for (var i = 0; i < 10; i++)
             {
-                tweener.Update(0.016f, 0.016f, 0.016f);
+                tweener.Update(0.016f, 0.016f);
             }
 
             for (var i = 0; i < handles.Length; i++)
@@ -74,7 +74,7 @@ namespace GroveGames.Tween.Unity.Editor.Tests
                 handles[i].Cancel();
             }
 
-            tweener.Update(0f, 0f, 0f);
+            tweener.Update(0f, 0f);
         }
 
         private static void RunSequence(Tweener tweener, TweenTarget target)
@@ -87,7 +87,7 @@ namespace GroveGames.Tween.Unity.Editor.Tests
 
             for (var i = 0; i < 30; i++)
             {
-                tweener.Update(0.016f, 0.016f, 0.016f);
+                tweener.Update(0.016f, 0.016f);
             }
         }
 

@@ -176,50 +176,38 @@ public sealed class TweenerTests
     }
 
     [Fact]
-    public void Update_ScaledTimeMode_IgnoresUnscaledDeltaTime()
+    public void Update_ScaledTime_IgnoresUnscaledDeltaTime()
     {
         var tweener = CreateTweener();
         var target = new TestTarget();
         tweener.Create(0f, 1f, 1f).Bind(target, s_setValue);
 
-        tweener.Update(0f, 0.5f, 0.5f);
+        tweener.Update(0f, 0.5f);
 
         Assert.Equal(0f, target.Value);
     }
 
     [Fact]
-    public void Update_UnscaledTimeMode_UsesUnscaledDeltaTime()
+    public void Update_WithUnscaledTime_UsesUnscaledDeltaTime()
     {
         var tweener = CreateTweener();
         var target = new TestTarget();
-        tweener.Create(0f, 1f, 1f).WithTimeMode(TimeMode.Unscaled).Bind(target, s_setValue);
+        tweener.Create(0f, 1f, 1f).WithUnscaledTime().Bind(target, s_setValue);
 
-        tweener.Update(0f, 0.5f, 0f);
+        tweener.Update(0f, 0.5f);
 
         Assert.Equal(0.5f, target.Value, Tolerance);
     }
 
     [Fact]
-    public void Update_RealtimeTimeMode_UsesRealtimeDeltaTime()
+    public void Update_SettingsWithUnscaledTime_UsesUnscaledDeltaTime()
     {
         var tweener = CreateTweener();
         var target = new TestTarget();
-        tweener.Create(0f, 1f, 1f).WithTimeMode(TimeMode.Realtime).Bind(target, s_setValue);
+        var settings = new TweenSettings(1f);
+        tweener.Create(0f, 1f, in settings).WithUnscaledTime().Bind(target, s_setValue);
 
-        tweener.Update(0f, 0f, 0.25f);
-
-        Assert.Equal(0.25f, target.Value, Tolerance);
-    }
-
-    [Fact]
-    public void Update_SettingsTimeMode_UsesSettingsTimeMode()
-    {
-        var tweener = CreateTweener();
-        var target = new TestTarget();
-        var settings = new TweenSettings(1f, timeMode: TimeMode.Unscaled);
-        tweener.Create(0f, 1f, in settings).Bind(target, s_setValue);
-
-        tweener.Update(0f, 0.5f, 0f);
+        tweener.Update(0f, 0.5f);
 
         Assert.Equal(0.5f, target.Value, Tolerance);
     }
@@ -531,7 +519,7 @@ public sealed class TweenerTests
 
     private static void Step(Tweener tweener, float deltaTime)
     {
-        tweener.Update(deltaTime, deltaTime, deltaTime);
+        tweener.Update(deltaTime, deltaTime);
     }
 
     private static void SetValue(float value, TestTarget target)
@@ -573,7 +561,7 @@ public sealed class TweenerTests
         var target = new TestTarget();
         var handle = tweener.Create(0f, 1f, 1f).WithLoops(1, LoopType.Restart, float.PositiveInfinity).Bind(target, s_setValue);
 
-        tweener.Update(1.5f, 1.5f, 1.5f);
+        tweener.Update(1.5f, 1.5f);
 
         Assert.False(handle.IsActive);
         Assert.Equal(1f, target.Value, Tolerance);

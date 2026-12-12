@@ -51,7 +51,7 @@ public struct TweenBuilder<T>
         _loops = settings.Loops;
         _loopType = settings.LoopType;
         _loopInterval = settings.LoopInterval;
-        _timeMode = settings.TimeMode;
+        _timeMode = TimeMode.Scaled;
         _token = null;
         _completionCallback = null;
     }
@@ -83,10 +83,18 @@ public struct TweenBuilder<T>
     }
 
     [MustUseReturnValue]
-    public readonly TweenBuilder<T> WithTimeMode(TimeMode timeMode)
+    public readonly TweenBuilder<T> WithScaledTime()
     {
         var builder = this;
-        builder._timeMode = timeMode;
+        builder._timeMode = TimeMode.Scaled;
+        return builder;
+    }
+
+    [MustUseReturnValue]
+    public readonly TweenBuilder<T> WithUnscaledTime()
+    {
+        var builder = this;
+        builder._timeMode = TimeMode.Unscaled;
         return builder;
     }
 

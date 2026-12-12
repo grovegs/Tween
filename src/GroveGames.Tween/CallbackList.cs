@@ -70,6 +70,19 @@ internal sealed class CallbackList
         _count = write;
     }
 
+    public void SetSequenceTimeMode(int sequenceSlot, int sequenceVersion, TimeMode timeMode)
+    {
+        for (var i = 0; i < _count; i++)
+        {
+            ref var entry = ref _entries[i];
+
+            if (entry.IsAlive && entry.SequenceSlot == sequenceSlot && entry.SequenceVersion == sequenceVersion)
+            {
+                entry.SetTimeMode(timeMode);
+            }
+        }
+    }
+
     private void TryInvoke(Action callback)
     {
         try

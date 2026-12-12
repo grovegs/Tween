@@ -10,7 +10,7 @@ public sealed class Tweener : ITweener
     private const int ListCapacity = 16;
     private const int ListTypeCapacity = 4;
     private const int SequenceCapacity = 8;
-    private const int TimeModeCount = 3;
+    private const int TimeModeCount = 2;
 
     private readonly Action<Exception> _exceptionHandler;
     private readonly float[] _deltaTimes;
@@ -24,6 +24,7 @@ public sealed class Tweener : ITweener
     private double[] _sequenceCursors;
     private double[] _sequenceLastStarts;
     private ScheduleToken?[] _sequenceTokens;
+    private TimeMode[] _sequenceTimeModes;
     private int[] _sequenceTokenVersions;
     private int[] _pendingSequenceSlots;
     private int[] _pendingSequenceVersions;
@@ -45,6 +46,7 @@ public sealed class Tweener : ITweener
         _sequenceCursors = new double[SequenceCapacity];
         _sequenceLastStarts = new double[SequenceCapacity];
         _sequenceTokens = new ScheduleToken?[SequenceCapacity];
+        _sequenceTimeModes = new TimeMode[SequenceCapacity];
         _sequenceTokenVersions = new int[SequenceCapacity];
         _pendingSequenceSlots = new int[SequenceCapacity];
         _pendingSequenceVersions = new int[SequenceCapacity];
@@ -86,7 +88,7 @@ public sealed class Tweener : ITweener
         return new(this, GetList<T, TAdapter>(), from, from, new TweenSettings(duration), TweenKind.Interpolation, 0, 0f, points);
     }
 
-    public TweenSequenceBuilder CreateSequence(TimeMode timeMode = TimeMode.Scaled, ScheduleToken? token = null)
+    public TweenSequenceBuilder CreateSequence(ScheduleToken? token = null)
     {
         var slot = _sequences.Allocate(0, out var version);
 
@@ -95,12 +97,14 @@ public sealed class Tweener : ITweener
             Array.Resize(ref _sequenceCursors, _sequences.Capacity);
             Array.Resize(ref _sequenceLastStarts, _sequences.Capacity);
             Array.Resize(ref _sequenceTokens, _sequences.Capacity);
+            Array.Resize(ref _sequenceTimeModes, _sequences.Capacity);
             Array.Resize(ref _sequenceTokenVersions, _sequences.Capacity);
         }
 
         _sequenceCursors[slot] = 0d;
         _sequenceLastStarts[slot] = 0d;
         _sequenceTokens[slot] = token;
+        _sequenceTimeModes[slot] = TimeMode.Scaled;
         _sequenceTokenVersions[slot] = token != null ? token.Version : 0;
 
         if (_pendingSequenceCount == _pendingSequenceSlots.Length)
@@ -112,15 +116,14 @@ public sealed class Tweener : ITweener
         _pendingSequenceSlots[_pendingSequenceCount] = slot;
         _pendingSequenceVersions[_pendingSequenceCount] = version;
         _pendingSequenceCount++;
-        return new TweenSequenceBuilder(this, slot, version, timeMode);
+        return new TweenSequenceBuilder(this, slot, version);
     }
 
-    public void Update(float deltaTime, float unscaledDeltaTime, float realtimeDeltaTime)
+    public void Update(float deltaTime, float unscaledDeltaTime)
     {
         ReleaseEmptySequences();
         _deltaTimes[(int)TimeMode.Scaled] = deltaTime;
         _deltaTimes[(int)TimeMode.Unscaled] = unscaledDeltaTime;
-        _deltaTimes[(int)TimeMode.Realtime] = realtimeDeltaTime;
 
         var listCount = _listCount;
         var callbackCount = _callbacks.Count;
@@ -204,6 +207,28 @@ public sealed class Tweener : ITweener
     internal double GetSequenceLastStart(int slot, int version)
     {
         return _sequences.IsValid(slot, version) ? _sequenceLastStarts[slot] : 0d;
+    }
+
+    internal TimeMode GetSequenceTimeMode(int slot)
+    {
+        return _sequenceTimeModes[slot];
+    }
+
+    internal void SetSequenceTimeMode(int slot, int version, TimeMode timeMode)
+    {
+        if (!_sequences.IsValid(slot, version) || _sequenceTimeModes[slot] == timeMode)
+        {
+            return;
+        }
+
+        _sequenceTimeModes[slot] = timeMode;
+
+        for (var i = 0; i < _listCount; i++)
+        {
+            _lists[i].SetSequenceTimeMode(slot, version, timeMode);
+        }
+
+        _callbacks.SetSequenceTimeMode(slot, version, timeMode);
     }
 
     internal void PlaceInSequence(int slot, int version, double start, double end, bool isAnchor)
