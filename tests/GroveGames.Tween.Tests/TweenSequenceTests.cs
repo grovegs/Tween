@@ -218,15 +218,56 @@ public sealed class TweenSequenceTests
     }
 
     [Fact]
-    public void TimeMode_Unscaled_OverridesChildTimeMode()
+    public void WithUnscaledTime_BeforeAppend_RunsChildrenInUnscaledTime()
     {
         var tweener = CreateTweener();
         var target = new TestTarget();
-        tweener.CreateSequence(TimeMode.Unscaled).Append(tweener.Create(0f, 1f, 1f), target, s_setValue);
+        tweener.CreateSequence().WithUnscaledTime().Append(tweener.Create(0f, 1f, 1f), target, s_setValue);
 
-        tweener.Update(0f, 0.5f, 0f);
+        tweener.Update(0f, 0.5f);
 
         Assert.Equal(0.5f, target.Value, Tolerance);
+    }
+
+    [Fact]
+    public void WithUnscaledTime_AfterAppend_RunsAddedChildrenInUnscaledTime()
+    {
+        var tweener = CreateTweener();
+        var target = new TestTarget();
+        tweener.CreateSequence()
+            .Append(tweener.Create(0f, 1f, 1f), target, s_setValue)
+            .AppendCallback(target.Complete)
+            .WithUnscaledTime();
+
+        tweener.Update(0f, 1f);
+        tweener.Update(0f, 0f);
+
+        Assert.Equal(1f, target.Value, Tolerance);
+        Assert.Equal(1, target.CompletedCount);
+    }
+
+    [Fact]
+    public void WithUnscaledTime_ChildWithScaledTime_OverridesChildTimeMode()
+    {
+        var tweener = CreateTweener();
+        var target = new TestTarget();
+        tweener.CreateSequence().WithUnscaledTime().Append(tweener.Create(0f, 1f, 1f).WithScaledTime(), target, s_setValue);
+
+        tweener.Update(0f, 0.5f);
+
+        Assert.Equal(0.5f, target.Value, Tolerance);
+    }
+
+    [Fact]
+    public void WithScaledTime_AfterWithUnscaledTime_IgnoresUnscaledDeltaTime()
+    {
+        var tweener = CreateTweener();
+        var target = new TestTarget();
+        tweener.CreateSequence().WithUnscaledTime().Append(tweener.Create(0f, 1f, 1f), target, s_setValue).WithScaledTime();
+
+        tweener.Update(0f, 0.5f);
+
+        Assert.Equal(0f, target.Value);
     }
 
     [Fact]
@@ -355,7 +396,7 @@ public sealed class TweenSequenceTests
 
     private static void Step(Tweener tweener, float deltaTime)
     {
-        tweener.Update(deltaTime, deltaTime, deltaTime);
+        tweener.Update(deltaTime, deltaTime);
     }
 
     private static void SetValue(float value, TestTarget target)

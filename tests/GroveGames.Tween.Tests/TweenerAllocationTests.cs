@@ -105,9 +105,9 @@ public sealed class TweenerAllocationTests
     private static void BindStaticLambda(Tweener tweener, TestTarget target)
     {
         var handle = tweener.Create(0f, 1f, 1f).Bind(target, static (value, state) => state.SetValue(value));
-        tweener.Update(0.016f, 0.016f, 0.016f);
+        tweener.Update(0.016f, 0.016f);
         handle.Cancel();
-        tweener.Update(0f, 0f, 0f);
+        tweener.Update(0f, 0f);
     }
 
     private static void Run(Tweener tweener, TestTarget target, TweenHandle[] handles)
@@ -121,7 +121,7 @@ public sealed class TweenerAllocationTests
 
         for (var i = 0; i < 10; i++)
         {
-            tweener.Update(0.016f, 0.016f, 0.016f);
+            tweener.Update(0.016f, 0.016f);
         }
 
         for (var i = 0; i < handles.Length; i++)
@@ -129,7 +129,7 @@ public sealed class TweenerAllocationTests
             handles[i].Cancel();
         }
 
-        tweener.Update(0f, 0f, 0f);
+        tweener.Update(0f, 0f);
     }
 
     private static void RunSequence(Tweener tweener, TestTarget target)
@@ -142,7 +142,7 @@ public sealed class TweenerAllocationTests
 
         for (var i = 0; i < 30; i++)
         {
-            tweener.Update(0.016f, 0.016f, 0.016f);
+            tweener.Update(0.016f, 0.016f);
         }
     }
 
@@ -152,7 +152,7 @@ public sealed class TweenerAllocationTests
 
         for (var i = 0; i < 10; i++)
         {
-            tweener.Update(0.016f, 0.016f, 0.016f);
+            tweener.Update(0.016f, 0.016f);
         }
     }
 

@@ -1,4 +1,6 @@
-﻿namespace GroveGames.Tween;
+﻿using GroveGames.Scheduling;
+
+namespace GroveGames.Tween;
 
 internal interface ITweenList
 {
@@ -6,4 +8,5 @@ internal interface ITweenList
     public void Update(float[] deltaTimes, int count);
     public bool IsActive(int slot, int version);
     public bool Cancel(int slot, int version);
+    public void SetSequenceTimeMode(int sequenceSlot, int sequenceVersion, TimeMode timeMode);
 }

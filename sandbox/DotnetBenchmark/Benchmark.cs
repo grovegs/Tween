@@ -50,7 +50,7 @@ public class Benchmark
     [Benchmark]
     public void Update()
     {
-        _updateTweener.Update(DeltaTime, DeltaTime, DeltaTime);
+        _updateTweener.Update(DeltaTime, DeltaTime);
     }
 
     [Benchmark]
@@ -61,7 +61,7 @@ public class Benchmark
             _createTweener.Create(0f, 1f, 1f).Bind(_floats, s_setValue);
         }
 
-        _createTweener.Update(Flush, Flush, Flush);
+        _createTweener.Update(Flush, Flush);
     }
 
     [Benchmark]
@@ -69,10 +69,10 @@ public class Benchmark
     {
         for (var i = 0; i < Count; i++)
         {
-            _createTweener.Create(0f, 1f, 1f).WithEase(Ease.OutQuad).WithDelay(0.1f).WithLoops(2, LoopType.Yoyo).WithTimeMode(TimeMode.Unscaled).WithCompletionCallback(s_completed).Bind(_floats, s_setValue);
+            _createTweener.Create(0f, 1f, 1f).WithEase(Ease.OutQuad).WithDelay(0.1f).WithLoops(2, LoopType.Yoyo).WithUnscaledTime().WithCompletionCallback(s_completed).Bind(_floats, s_setValue);
         }
 
-        _createTweener.Update(Flush, Flush, Flush);
+        _createTweener.Update(Flush, Flush);
     }
 
     [Benchmark]
@@ -80,10 +80,10 @@ public class Benchmark
     {
         for (var i = 0; i < Count; i++)
         {
-            _createTweener.Create<Vector3, Vector3Adapter>(Vector3.Zero, Vector3.One, 1f).WithEase(Ease.OutQuad).WithDelay(0.1f).WithLoops(2, LoopType.Yoyo).WithTimeMode(TimeMode.Unscaled).WithCompletionCallback(s_completed).Bind(_vectors, s_setPosition);
+            _createTweener.Create<Vector3, Vector3Adapter>(Vector3.Zero, Vector3.One, 1f).WithEase(Ease.OutQuad).WithDelay(0.1f).WithLoops(2, LoopType.Yoyo).WithUnscaledTime().WithCompletionCallback(s_completed).Bind(_vectors, s_setPosition);
         }
 
-        _createTweener.Update(Flush, Flush, Flush);
+        _createTweener.Update(Flush, Flush);
     }
 
     [Benchmark]
@@ -97,6 +97,6 @@ public class Benchmark
                 .Append(_createTweener.Create(1f, 0f, 0.2f).WithDelay(0.1f), _floats, s_setValue);
         }
 
-        _createTweener.Update(Flush, Flush, Flush);
+        _createTweener.Update(Flush, Flush);
     }
 }

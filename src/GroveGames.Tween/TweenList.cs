@@ -129,6 +129,19 @@ internal sealed class TweenList<T, TAdapter> : ITweenValueList<T> where TAdapter
         return !isCanceled;
     }
 
+    public void SetSequenceTimeMode(int sequenceSlot, int sequenceVersion, TimeMode timeMode)
+    {
+        for (var i = 0; i < _count; i++)
+        {
+            ref var entry = ref _entries[i];
+
+            if (entry.IsAlive && entry.SequenceSlot == sequenceSlot && entry.SequenceVersion == sequenceVersion)
+            {
+                entry.SetTimeMode(timeMode);
+            }
+        }
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static T Evaluate(in TweenEntry<T> entry, float progress)
     {

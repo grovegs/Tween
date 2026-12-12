@@ -7,7 +7,7 @@ namespace GroveGames.Tween;
 internal struct CallbackEntry
 {
     private readonly double _delay;
-    private readonly TimeMode _timeMode;
+    private TimeMode _timeMode;
     private readonly Action _callback;
     private readonly ScheduleToken? _token;
     private readonly int _tokenVersion;
@@ -46,5 +46,10 @@ internal struct CallbackEntry
     public void Kill()
     {
         _isAlive = false;
+    }
+
+    public void SetTimeMode(TimeMode timeMode)
+    {
+        _timeMode = timeMode;
     }
 }

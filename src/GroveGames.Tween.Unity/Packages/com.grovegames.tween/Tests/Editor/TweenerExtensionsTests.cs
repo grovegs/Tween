@@ -144,7 +144,7 @@ namespace GroveGames.Tween.Unity.Editor.Tests
 
         private static void Step(Tweener tweener, float deltaTime)
         {
-            tweener.Update(deltaTime, deltaTime, deltaTime);
+            tweener.Update(deltaTime, deltaTime);
         }
 
         private static void SetPosition(Vector3 position, TweenTarget target)
