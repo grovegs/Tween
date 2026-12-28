@@ -1,13 +1,11 @@
 # GroveGames.Tween
 
-Zero-allocation tweens and sequences for .NET and Unity.
+Zero-allocation tweens and sequences in C# for Unity and .NET, with easing, loops, punch and shake.
 
-[![NuGet](https://img.shields.io/nuget/v/GroveGames.Tween)](https://www.nuget.org/packages/GroveGames.Tween)
 [![Build Status](https://github.com/grovegs/Tween/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Tween/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Tween/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Tween/actions/workflows/checks.yml)
+[![NuGet](https://img.shields.io/nuget/v/GroveGames.Tween)](https://www.nuget.org/packages/GroveGames.Tween)
 [![Latest Release](https://img.shields.io/github/v/release/grovegs/Tween)](https://github.com/grovegs/Tween/releases/latest)
-
----
 
 ## Features
 
@@ -19,34 +17,6 @@ Zero-allocation tweens and sequences for .NET and Unity.
 - **Clocks and cancellation**: A tween runs in scaled time unless `WithUnscaledTime()` says otherwise, and `Update` takes the scaled and the unscaled delta. `ScheduleToken` comes from [GroveGames.Scheduling](https://github.com/grovegs/Scheduling). Handles report `IsActive` and `Cancel()` a single tween or sequence.
 - **Unity**: The Unity package adds `Vector2`, `Vector3` and `Color` tweens, `CreatePunch` for `Vector3` and `CreateShake` for `Vector2` and `Vector3`. The Unity `CreatePunch` takes the punch strength and springs back from `from + strength`, while the core `CreatePunch<T, TAdapter>` takes that end value.
 - **Dependency injection**: `AddTweener()` registers `ITweener` with [GroveGames.DependencyInjection](https://github.com/grovegs/DependencyInjection), logs callback exceptions with `Debug.LogException` and updates the tweener from Unity's time every frame.
-
-## Installation
-
-### .NET
-
-```bash
-dotnet add package GroveGames.Tween
-```
-
-### Unity
-
-Install the core through [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) (`GroveGames.Tween`, which brings `GroveGames.Scheduling`), then add both packages to `Packages/manifest.json`:
-
-```json
-{
-    "dependencies": {
-        "com.grovegames.scheduling": "https://github.com/grovegs/Scheduling.git?path=src/GroveGames.Scheduling.Unity/Packages/com.grovegames.scheduling",
-        "com.grovegames.tween": "https://github.com/grovegs/Tween.git?path=src/GroveGames.Tween.Unity/Packages/com.grovegames.tween"
-    }
-}
-```
-
-The core uses C# 10, so add a `csc.rsp` to `Assets/`:
-
-```text
--langversion:10
--nullable:enable
-```
 
 ## Usage
 
@@ -97,6 +67,36 @@ With GroveGames.DependencyInjection installed, register it in an installer and i
 builder.AddTweener();
 ```
 
+## .NET
+
+### Installation
+
+```bash
+dotnet add package GroveGames.Tween
+```
+
+## Unity
+
+### Installation
+
+Install the core through [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) (`GroveGames.Tween`, which brings `GroveGames.Scheduling`), then add both packages to `Packages/manifest.json`:
+
+```json
+{
+    "dependencies": {
+        "com.grovegames.scheduling": "https://github.com/grovegs/Scheduling.git?path=src/GroveGames.Scheduling.Unity/Packages/com.grovegames.scheduling",
+        "com.grovegames.tween": "https://github.com/grovegs/Tween.git?path=src/GroveGames.Tween.Unity/Packages/com.grovegames.tween"
+    }
+}
+```
+
+The core uses C# 10, so add a `csc.rsp` to `Assets/`:
+
+```text
+-langversion:10
+-nullable:enable
+```
+
 ## Agent Skills
 
 The package ships an agent skill, `grovegames-tween`, with the rules for game code that uses it.
@@ -104,7 +104,7 @@ The package ships an agent skill, `grovegames-tween`, with the rules for game co
 - **Unity:** the package's `Skills~` folder.
 - **.NET:** `skills/grovegames-tween/SKILL.md` in the NuGet package.
 
-## Testing
+## Development
 
 ```bash
 dotnet test
@@ -112,8 +112,12 @@ dotnet test
 
 The Unity EditMode tests run from `sandbox/UnityApplication` with the Unity Test Runner.
 
----
+## Contributing
+
+Contributions are welcome. Please read the [contribution guide](https://github.com/grovegs/.github/blob/main/CONTRIBUTING.md) first.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright © Grove Games. GroveGames.Tween is open source under the [MIT license](LICENSE).
+
+[![Grove Games](https://raw.githubusercontent.com/grovegs/.github/main/images/grove-games.svg)](https://grove.gs)
