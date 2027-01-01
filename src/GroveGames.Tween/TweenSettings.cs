@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Tween;
+namespace GroveGames.Tween;
 
 public readonly struct TweenSettings
 {

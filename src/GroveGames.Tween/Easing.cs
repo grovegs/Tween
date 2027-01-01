@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Tween;
+namespace GroveGames.Tween;
 
 public static class Easing
 {
