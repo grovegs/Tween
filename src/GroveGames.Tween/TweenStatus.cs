@@ -1,4 +1,4 @@
-﻿namespace GroveGames.Tween;
+namespace GroveGames.Tween;
 
 internal enum TweenStatus : byte
 {
