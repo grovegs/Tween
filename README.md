@@ -1,6 +1,6 @@
 # GroveGames.Tween
 
-Zero-allocation tweens and sequences in C# for Unity and .NET, with easing, loops, punch and shake.
+Animate any value with tweens and sequences that create no garbage, with easing, loops, punch and shake. C# for Unity and .NET.
 
 [![Build Status](https://github.com/grovegs/Tween/actions/workflows/release.yml/badge.svg)](https://github.com/grovegs/Tween/actions/workflows/release.yml)
 [![Checks](https://github.com/grovegs/Tween/actions/workflows/checks.yml/badge.svg)](https://github.com/grovegs/Tween/actions/workflows/checks.yml)
