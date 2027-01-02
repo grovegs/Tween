@@ -2,7 +2,7 @@
   "name": "com.grovegames.tween",
   "version": "0.6.2",
   "displayName": "GroveGames.Tween",
-  "description": "Zero-allocation tweens and sequences in C# for Unity and .NET, with easing, loops, punch and shake.",
+  "description": "Animate any value with tweens and sequences that create no garbage, with easing, loops, punch and shake. C# for Unity and .NET.",
   "unity": "6000.7",
   "documentationUrl": "https://github.com/grovegs/Tween",
   "changelogUrl": "https://github.com/grovegs/Tween/releases",

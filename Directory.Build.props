@@ -26,7 +26,7 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>Icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Zero-allocation tweens and sequences in C# for Unity and .NET, with easing, loops, punch and shake.</Description>
+    <Description>Animate any value with tweens and sequences that create no garbage, with easing, loops, punch and shake. C# for Unity and .NET.</Description>
     <PackageTags>tween;tweening;easing;animation;unity;gamedev</PackageTags>
   </PropertyGroup>
 
